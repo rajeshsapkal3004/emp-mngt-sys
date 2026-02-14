@@ -1,0 +1,64 @@
+<div class="employee-container">
+
+  <div class="header-section">
+    <h2>Employee Management</h2>
+
+    <div class="actions">
+      <input type="text" placeholder="Search employee..." [(ngModel)]="searchText" (input)="filterEmployees()" />
+
+      <button class="add-btn" routerLink="/employees/create">
+        + Add Employee
+      </button>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <div *ngIf="isLoading" class="loader">
+    Loading employees...
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredEmployees.length === 0" class="empty-state">
+    No employees found.
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper" *ngIf="!isLoading && filteredEmployees.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th class="action-column">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let emp of filteredEmployees">
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.department }}</td>
+          <td>₹ {{ emp.salary | number }}</td>
+          <td class="action-buttons">
+            <button class="view-btn" [routerLink]="['view', emp.id]">
+              View
+            </button>
+
+            <button class="edit-btn" [routerLink]="['edit', emp.id]">
+              Edit
+            </button>
+
+            <button class="delete-btn" (click)="deleteEmployee(emp.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

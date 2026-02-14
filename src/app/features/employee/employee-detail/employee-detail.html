@@ -1,0 +1,58 @@
+<!-- Loader -->
+<div *ngIf="isLoading" class="loader">
+  Loading employee details...
+</div>
+
+<!-- Not Found -->
+<div *ngIf="!isLoading && notFound" class="not-found">
+  Employee not found.
+  <button class="back-btn" (click)="goBack()">Back to List</button>
+</div>
+
+<!-- Employee Details -->
+<div *ngIf="!isLoading && employee" class="detail-card">
+
+  <div class="card-header">
+    <h2>Employee Details</h2>
+  </div>
+
+  <div class="detail-grid">
+
+    <div class="detail-item">
+      <span class="label">Employee ID</span>
+      <span class="value">{{ employee.id }}</span>
+    </div>
+
+    <div class="detail-item">
+      <span class="label">Full Name</span>
+      <span class="value">{{ employee.name }}</span>
+    </div>
+
+    <div class="detail-item">
+      <span class="label">Email</span>
+      <span class="value">{{ employee.email }}</span>
+    </div>
+
+    <div class="detail-item">
+      <span class="label">Department</span>
+      <span class="value">{{ employee.department }}</span>
+    </div>
+
+    <div class="detail-item">
+      <span class="label">Salary</span>
+      <span class="value">₹ {{ employee.salary | number }}</span>
+    </div>
+
+  </div>
+
+  <div class="button-group">
+    <button class="back-btn" (click)="goBack()">Back</button>
+
+    <button
+      class="edit-btn"
+      [routerLink]="['/employees/edit', employee.id]">
+      Edit
+    </button>
+  </div>
+
+</div>
