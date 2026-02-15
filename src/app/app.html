@@ -1,11 +1,21 @@
-<app-header></app-header>
+<div class="dashboard-container">
 
-<div class="main-layout">
-  <app-sidebar></app-sidebar>
+  <!-- Header -->
+  <app-header></app-header>
 
-  <div class="content">
-    <router-outlet></router-outlet>
+  <div class="dashboard-body">
+
+    <!-- Sidebar -->
+    <app-sidebar></app-sidebar>
+
+    <!-- Main Content -->
+    <div class="dashboard-content">
+      <router-outlet></router-outlet>
+    </div>
+
   </div>
-</div>
 
-<app-foote></app-foote>
+  <!-- Footer -->
+  <app-foote></app-foote>
+
+</div>

@@ -4,10 +4,11 @@ import { Employee } from '../employee';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { EmployeePreview } from '../employee-preview/employee-preview';
 
 @Component({
   selector: 'app-employee-list',
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, EmployeePreview],
   templateUrl: './employee-list.html',
   styleUrl: './employee-list.css',
 })
@@ -52,6 +53,12 @@ filterEmployees(): void {
 
   deleteEmployee(id: number): void {
     this.filteredEmployees = this.filteredEmployees.filter(emp => emp.id !== id);
+  }
+
+  selectedEmployee: Employeedata | null = null;
+
+  selectEmployee(employee: Employeedata): void {
+    this.selectedEmployee = employee;
   }
 
 }

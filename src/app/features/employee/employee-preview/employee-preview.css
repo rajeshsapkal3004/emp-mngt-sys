@@ -1,0 +1,26 @@
+.preview-card {
+  margin-top: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.preview-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.preview-item {
+  margin-bottom: 8px;
+}
+
+.empty-preview {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f4f6f9;
+  border-radius: 6px;
+  text-align: center;
+  color: #777;
+}

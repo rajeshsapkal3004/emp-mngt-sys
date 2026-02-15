@@ -1,0 +1,31 @@
+<div class="preview-card" *ngIf="employee; else noSelection">
+
+  <h3>Employee Preview</h3>
+
+  <div class="preview-item">
+    <strong>ID:</strong> {{ employee.id }}
+  </div>
+
+  <div class="preview-item">
+    <strong>Name:</strong> {{ employee.name }}
+  </div>
+
+  <div class="preview-item">
+    <strong>Email:</strong> {{ employee.email }}
+  </div>
+
+  <div class="preview-item">
+    <strong>Department:</strong> {{ employee.department }}
+  </div>
+
+  <div class="preview-item">
+    <strong>Salary:</strong> ₹ {{ employee.salary | number }}
+  </div>
+
+</div>
+
+<ng-template #noSelection>
+  <div class="empty-preview">
+    Select an employee to preview details.
+  </div>
+</ng-template>
